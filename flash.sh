@@ -1,0 +1,1 @@
+probe-rs download --chip GD32H759IM  --chip-description-path ./targets/GD32H7xx_Series.yaml ./build/Debug/gd32demo.elf

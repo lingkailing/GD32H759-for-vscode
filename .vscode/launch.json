@@ -1,0 +1,42 @@
+{
+	// Use IntelliSense to learn about possible attributes.
+	// Hover to view descriptions of existing attributes.
+	// For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+	"version": "0.2.0",
+	"configurations": [
+		{
+        "type": "probe-rs-debug",
+        "request": "launch",
+        "name": "probe-rs Test",
+        "cwd": "${workspaceRoot}",
+        "connectUnderReset": false,
+        "chip": "GD32H759IM",
+		"chipDescriptionPath": "${workspaceFolder}/targets/GD32H7xx_Series.yaml",
+        "flashingConfig": {
+            "flashingEnabled": true,
+            "verifyBeforeFlashing": true,
+            "verifyAfterFlashing": true,
+            "haltAfterReset": true,
+			"formatOptions": {
+            "binaryFormat": "elf"
+			}
+        },
+        "coreConfigs": [
+            {
+                "coreIndex": 0,
+                "programBinary": "${workspaceFolder}/build/Debug/gd32demo.elf",
+                "rttEnabled": true,
+                "rttChannelFormats": [
+                    {
+                        "dataFormat": "String",
+                        "channelNumber": 0,
+                        "showTimestamps": true,
+                        
+                    }
+                ]
+                // "svdFile": "${workspaceFolder}/cw32l012.svd"
+            }
+        ]
+    }
+	]
+}
